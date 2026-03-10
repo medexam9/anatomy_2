@@ -3,342 +3,315 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ANATOMY-PRO | كلية الطب البشري - حمص</title>
+    <title>ANATOMY-PRO | كلية الطب البشري – حمص</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Fallback font in case Hacen Tunisia is not available */
+        body {
+            font-family: 'Hacen Tunisia', 'Cairo', sans-serif;
+        }
+    </style>
 </head>
 <body>
-    <!-- صفحة تسجيل الدخول -->
+
+    <!-- Login Page -->
     <div id="loginPage" class="page active">
         <div class="login-container">
             <div class="login-card">
-                <div class="login-header">
-                    <h1>ANATOMY-PRO</h1>
-                    <p>كلية الطب البشري - حمص</p>
-                    <p class="team-name">الفريق العلمي 2026</p>
+                <div class="logo-circle">
+                    <img src="0.png" alt="ANATOMY-PRO Logo">
                 </div>
-                <div class="login-form">
-                    <div class="form-group">
-                        <label for="studentName">الاسم والنسبة</label>
-                        <input type="text" id="studentName" placeholder="أدخل اسمك الكامل">
+                <h1>ANATOMY-PRO</h1>
+                <p>كلية الطب البشري – حمص</p>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="studentName" placeholder="الاسم و النسبة" required>
                     </div>
-                    <button id="loginBtn" class="btn-primary">تسجيل الدخول</button>
-                    <div id="loginError" class="error-message"></div>
-                </div>
+                    <button type="submit" class="btn btn-primary">دخول</button>
+                </form>
+                <div id="loginError" class="error-message" style="display: none;"></div>
             </div>
         </div>
     </div>
 
-    <!-- التطبيق الرئيسي -->
-    <div id="mainApp" class="page">
-        <!-- رأس الصفحة -->
-        <header class="app-header">
-            <div class="header-content">
-                <div class="menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <h1 class="app-title">عملي التشريح -2</h1>
-                <h2 class="app-subtitle">ANATOMY-PRO</h2>
-            </div>
-        </header>
-
-        <!-- القائمة الجانبية -->
+    <!-- Main Application -->
+    <div id="mainApp" class="app-container">
+        <!-- Sidebar -->
         <aside id="sidebar" class="sidebar">
             <div class="sidebar-header">
-                <div class="user-info">
-                    <i class="fas fa-user-circle"></i>
-                    <span id="studentNameDisplay">الطالب</span>
+                <div class="logo-circle-small">
+                    <img src="0.png" alt="Logo">
                 </div>
+                <h2>ANATOMY-PRO</h2>
             </div>
             <nav class="sidebar-nav">
-                <ul>
-                    <li><a href="#" data-page="home"><i class="fas fa-home"></i> الرئيسية</a></li>
-                    <li><a href="#" data-page="account"><i class="fas fa-user"></i> حسابي</a></li>
-                    <li><a href="#" data-page="atlas"><i class="fas fa-images"></i> اطلس الصور</a></li>
-                    <li><a href="#" data-page="errors"><i class="fas fa-exclamation-triangle"></i> اخطائي</a></li>
-                    <li><a href="#" data-page="settings"><i class="fas fa-cog"></i> الاعدادات</a></li>
-                    <li><a href="#" data-page="logout"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
-                </ul>
+                <a href="#" data-page="home"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="#" data-page="account"><i class="fas fa-user-circle"></i> حسابي</a>
+                <a href="#" data-page="atlas"><i class="fas fa-images"></i> اطلس الصور</a>
+                <a href="#" data-page="mistakes"><i class="fas fa-exclamation-triangle"></i> اخطائي</a>
+                <a href="#" data-page="settings"><i class="fas fa-cog"></i> الاعدادات</a>
+                <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
             </nav>
         </aside>
 
-        <!-- المحتوى الرئيسي -->
+        <!-- Main Content -->
         <main class="main-content">
-            <!-- الصفحة الرئيسية -->
-            <div id="homePage" class="content-page active">
-                <div class="welcome-card">
-                    <h2>أهلاً بك يا <span id="welcomeStudentName">الطالب</span> في موقع التشريح العملي</h2>
+            <!-- Header -->
+            <header class="main-header">
+                <button id="menuToggle" class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-title">
+                    <h3>كلية الطب البشري – حمص</h3>
+                    <span>الفريق العلمي 2026</span>
                 </div>
-                <div class="action-cards">
-                    <div class="action-card" data-action="browse">
-                        <i class="fas fa-images"></i>
+                <div class="header-center">
+                    <h1>عملي التشريح -2</h1>
+                    <p>ANATOMY-PRO</p>
+                </div>
+            </header>
+
+            <!-- Home Page -->
+            <div id="homePage" class="content-page active">
+                <div class="welcome-section">
+                    <h2>أهلاً بك يا <span id="studentWelcomeName"></span> في موقع التشريح العملي</h2>
+                    <button id="preloadImagesBtn" class="btn btn-secondary"><i class="fas fa-download"></i> تحميل الصور</button>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card" data-action="browse">
+                        <i class="fas fa-book-open"></i>
                         <h3>تصفح الصور و دراستها</h3>
                     </div>
-                    <div class="action-card" data-action="classic-exam">
-                        <i class="fas fa-file-alt"></i>
+                    <div class="dashboard-card" data-action="classic-exam">
+                        <i class="fas fa-clipboard-list"></i>
                         <h3>الامتحان الكلاسيكي</h3>
                     </div>
-                    <div class="action-card" data-action="speed-exam">
+                    <div class="dashboard-card" data-action="speed-exam">
                         <i class="fas fa-tachometer-alt"></i>
                         <h3>امتحان السرعة</h3>
                     </div>
-                    <div class="action-card" data-action="error-exam">
-                        <i class="fas fa-exclamation-triangle"></i>
+                    <div class="dashboard-card" data-action="mistakes-exam">
+                        <i class="fas fa-redo"></i>
                         <h3>امتحان الاخطاء</h3>
                     </div>
                 </div>
-                <div class="stats-container">
-                    <div class="stat-card">
-                        <i class="fas fa-chart-line"></i>
-                        <h3>متوسط الدرجات</h3>
-                        <span id="avgScore">0%</span>
-                    </div>
-                    <div class="stat-card">
-                        <i class="fas fa-clipboard-list"></i>
-                        <h3>عدد الامتحانات</h3>
-                        <span id="examCount">0</span>
-                    </div>
-                    <div class="stat-card">
-                        <i class="fas fa-exclamation-circle"></i>
-                        <h3>عدد الأخطاء</h3>
-                        <span id="errorCount">0</span>
+                 <div class="stats-section">
+                    <h3>إحصائياتك</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-file-alt"></i>
+                            <span id="totalExams">0</span>
+                            <p>إجمالي الامتحانات</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-percentage"></i>
+                            <span id="avgScore">0%</span>
+                            <p>متوسط الدرجات</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-times-circle"></i>
+                            <span id="totalMistakes">0</span>
+                            <p>إجمالي الأخطاء</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- صفحة حسابي -->
+            <!-- Account Page -->
             <div id="accountPage" class="content-page">
                 <h2>حسابي</h2>
-                <div class="account-form">
-                    <div class="form-group">
-                        <label for="accountName">الاسم</label>
-                        <input type="text" id="accountName">
+                <form id="accountForm" class="account-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>الاسم و النسبة</label>
+                            <input type="text" id="accFullName" required>
+                        </div>
+                        <div class="input-group">
+                            <label>اسم الاب</label>
+                            <input type="text" id="accFatherName">
+                        </div>
+                        <div class="input-group">
+                            <label>الرقم الجامعي</label>
+                            <input type="text" id="accUniId">
+                        </div>
+                        <div class="input-group">
+                            <label>السنة الدراسية</label>
+                            <select id="accYear">
+                                <option value="الثانية">الثانية</option>
+                                <option value="الثالثة">الثالثة</option>
+                                <option value="الرابعة">الرابعة</option>
+                                <option value="الخامسة">الخامسة</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>الجامعة</label>
+                            <select id="accUniversity">
+                                <option value="حمص">حمص</option>
+                                <option value="دمشق">دمشق</option>
+                                <option value="اللاذقية">اللاذقية</option>
+                                <option value="حلب">حلب</option>
+                                <option value="طرطوس">طرطوس</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="accountSurname">النسبة</label>
-                        <input type="text" id="accountSurname">
-                    </div>
-                    <div class="form-group">
-                        <label for="fatherName">اسم الأب</label>
-                        <input type="text" id="fatherName">
-                    </div>
-                    <div class="form-group">
-                        <label for="universityId">الرقم الجامعي</label>
-                        <input type="text" id="universityId">
-                    </div>
-                    <div class="form-group">
-                        <label for="studyYear">السنة الدراسية</label>
-                        <select id="studyYear">
-                            <option value="second">الثانية</option>
-                            <option value="third">الثالثة</option>
-                            <option value="fourth">الرابعة</option>
-                            <option value="fifth">الخامسة</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="university">الجامعة</label>
-                        <select id="university">
-                            <option value="homs">حمص</option>
-                            <option value="damascus">دمشق</option>
-                            <option value="latakia">اللاذقية</option>
-                            <option value="aleppo">حلب</option>
-                            <option value="tartus">طرطوس</option>
-                        </select>
-                    </div>
-                    <button id="saveAccountBtn" class="btn-primary">حفظ المعلومات</button>
-                </div>
-                <div class="account-stats">
+                    <button type="submit" class="btn btn-primary">حفظ المعلومات</button>
+                </form>
+                 <div class="account-stats">
+                    <h3>إحصائياتك الأكاديمية</h3>
                     <div class="stat-item">
-                        <h3>عدد الامتحانات التي خضتها</h3>
-                        <span id="totalExams">0</span>
+                        <span>عدد الامتحانات التي خضتها:</span>
+                        <strong id="accountExamCount">0</strong>
                     </div>
                     <div class="stat-item">
-                        <h3>متوسط درجاتك في الامتحانات</h3>
-                        <span id="avgGrade">0%</span>
+                        <span>متوسط درجاتك:</span>
+                        <strong id="accountAvgScore">0%</strong>
                     </div>
                 </div>
             </div>
 
-            <!-- صفحة اطلس الصور -->
+            <!-- Atlas Page -->
             <div id="atlasPage" class="content-page">
                 <h2>اطلس الصور</h2>
-                <div class="search-container">
-                    <input type="text" id="imageSearch" placeholder="البحث عن صور...">
-                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                <div class="atlas-controls">
+                    <div class="folder-selector">
+                        <label>اختر المجلدات:</label>
+                        <div id="folderCheckboxes"></div>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="imageSearchInput" placeholder="البحث عن صورة...">
+                    </div>
                 </div>
-                <div class="folders-container" id="foldersContainer">
-                    <!-- سيتم ملؤها ديناميكياً -->
-                </div>
-                <div class="images-container" id="imagesContainer">
-                    <!-- سيتم ملؤها ديناميكياً -->
-                </div>
+                <div id="atlasGrid" class="atlas-grid"></div>
             </div>
 
-            <!-- صفحة اخطائي -->
-            <div id="errorsPage" class="content-page">
+            <!-- Mistakes Page -->
+            <div id="mistakesPage" class="content-page">
                 <h2>اخطائي</h2>
-                <div class="errors-container" id="errorsContainer">
-                    <!-- سيتم ملؤها ديناميكياً -->
-                </div>
+                <div id="mistakesGrid" class="atlas-grid"></div>
             </div>
 
-            <!-- صفحة الاعدادات -->
+            <!-- Settings Page -->
             <div id="settingsPage" class="content-page">
                 <h2>الاعدادات</h2>
-                <div class="settings-container">
+                <div class="settings-list">
                     <div class="setting-item">
-                        <div class="setting-label">
-                            <i class="fas fa-moon"></i>
-                            <span>الوضع الليلي</span>
-                        </div>
+                        <label for="darkModeToggle">الوضع الليلي</label>
                         <label class="switch">
                             <input type="checkbox" id="darkModeToggle">
-                            <span class="slider"></span>
+                            <span class="slider round"></span>
                         </label>
                     </div>
                     <div class="setting-item">
-                        <div class="setting-label">
-                            <i class="fas fa-headset"></i>
-                            <span>تواصل معنا</span>
-                        </div>
-                        <button id="contactBtn" class="btn-secondary">تواصل</button>
+                        <button id="contactUsBtn" class="btn btn-secondary">تواصل معنا</button>
                     </div>
                 </div>
             </div>
         </main>
     </div>
 
-    <!-- نافذة الامتحان -->
-    <div id="examModal" class="modal">
+    <!-- Modals -->
+    <!-- Exam Setup Modal -->
+    <div id="examSetupModal" class="modal">
         <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="examTitle">الامتحان</h3>
-                <span class="close">&times;</span>
+            <span class="close-btn">&times;</span>
+            <h3>إعداد الامتحان</h3>
+            <form id="examSetupForm">
+                <div class="folder-selector">
+                    <label>اختر مجلدات الصور:</label>
+                    <div id="examFolderCheckboxes"></div>
+                </div>
+                <div class="input-group">
+                    <label>عدد الأسئلة:</label>
+                    <input type="number" id="questionCount" value="10" min="1" required>
+                </div>
+                <div class="input-group" id="timerInputGroup">
+                    <label>الوقت لكل شريحة (بالثواني):</label>
+                    <input type="number" id="slideTimer" value="10" min="5" required>
+                </div>
+                <button type="submit" class="btn btn-primary">ابدأ الامتحان</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Exam View Modal -->
+    <div id="examViewModal" class="modal full-screen">
+        <div class="exam-view-container">
+            <div class="exam-header">
+                <span id="examQuestionNumber">1</span>
+                <div class="timer-container">
+                    <i class="fas fa-clock"></i>
+                    <span id="examTimer">10</span>
+                </div>
             </div>
-            <div class="modal-body">
-                <div id="examSettings" class="exam-settings">
-                    <div class="form-group">
-                        <label>اختر مجلدات الصور</label>
-                        <div id="folderCheckboxes" class="checkboxes-container">
-                            <!-- سيتم ملؤها ديناميكياً -->
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="questionCount">عدد الأسئلة</label>
-                        <input type="number" id="questionCount" min="1" max="50" value="10">
-                    </div>
-                    <div class="form-group" id="timePerSlideGroup">
-                        <label for="timePerSlide">الوقت لكل شريحة (بالثواني)</label>
-                        <input type="number" id="timePerSlide" min="5" max="60" value="30">
-                    </div>
-                    <button id="startExamBtn" class="btn-primary">ابدأ الامتحان</button>
-                </div>
-                <div id="examContent" class="exam-content hidden">
-                    <div class="exam-progress">
-                        <span id="currentQuestion">1</span> / <span id="totalQuestions">10</span>
-                    </div>
-                    <div class="timer-container">
-                        <i class="fas fa-clock"></i>
-                        <span id="examTimer">30</span>
-                    </div>
-                    <div class="image-container">
-                        <img id="examImage" src="" alt="صورة تشريحية">
-                    </div>
-                    <div class="exam-controls">
-                        <button id="prevQuestionBtn" class="btn-secondary" disabled>السابق</button>
-                        <button id="nextQuestionBtn" class="btn-secondary">التالي</button>
-                    </div>
-                </div>
-                <div id="examResults" class="exam-results hidden">
-                    <h3>نتائج الامتحان</h3>
-                    <table id="resultsTable">
-                        <thead>
-                            <tr>
-                                <th>رقم الشريحة</th>
-                                <th>الشريحة</th>
-                                <th>اسم الشريحة</th>
-                                <th>إجراء</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- سيتم ملؤها ديناميكياً -->
-                        </tbody>
-                    </table>
-                    <div class="result-form">
-                        <div class="form-group">
-                            <label for="correctAnswers">عدد الإجابات الصحيحة</label>
-                            <input type="number" id="correctAnswers" min="0">
-                        </div>
-                        <button id="calculateResultBtn" class="btn-primary">احسب النتيجة</button>
-                    </div>
-                    <div id="finalScore" class="final-score hidden">
-                        <h3>النتيجة النهائية: <span id="scorePercentage">0%</span></h3>
-                    </div>
-                </div>
+            <div class="exam-image-container">
+                <img id="examImage" src="" alt="Exam Slide">
             </div>
         </div>
     </div>
 
-    <!-- نافذة عرض الصور -->
-    <div id="imageModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>عرض الصورة</h3>
-                <span class="close">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="image-viewer">
-                    <img id="modalImage" src="" alt="صورة تشريحية">
-                    <h3 id="modalImageName"></h3>
+    <!-- Exam Results Modal -->
+    <div id="examResultsModal" class="modal">
+        <div class="modal-content large">
+            <span class="close-btn">&times;</span>
+            <h3>نتائج الامتحان</h3>
+            <div id="resultsTableContainer"></div>
+            <div class="results-calculation">
+                <div class="input-group">
+                    <label>عدد الإجابات الصحيحة:</label>
+                    <input type="number" id="correctAnswersCount" min="0">
                 </div>
-                <div class="image-controls">
-                    <button id="prevImageBtn" class="btn-secondary">السابق</button>
-                    <button id="nextImageBtn" class="btn-secondary">التالي</button>
-                    <button id="exitImageBtn" class="btn-secondary">خروج</button>
-                </div>
+                <button id="calculateScoreBtn" class="btn btn-primary">احسب النتيجة</button>
+                <div id="finalScoreDisplay" class="score-display"></div>
             </div>
         </div>
     </div>
 
-    <!-- نافذة التواصل -->
+    <!-- Image Viewer Modal -->
+    <div id="imageViewerModal" class="modal">
+        <div class="modal-content full-screen">
+            <span class="close-btn">&times;</span>
+            <div class="image-viewer-container">
+                <button id="prevImageBtn" class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                <img id="viewerImage" src="" alt="Image Viewer">
+                <h3 id="viewerImageName"></h3>
+                <button id="nextImageBtn" class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Us Modal -->
     <div id="contactModal" class="modal">
         <div class="modal-content">
-            <div class="modal-header">
-                <h3>تواصل معنا</h3>
-                <span class="close">&times;</span>
-            </div>
-            <div class="modal-body">
-                <p>في حال حدوث أي مشكلة بالموقع أو يوجد أسئلة و شرائح مغلوطة يرجى التواصل على بوت الفريق العلمي 2026 للسنة الثانية عبر الرابط الآتي:</p>
-                <a href="https://t.me/MedicalTeam2030Bot" target="_blank" class="contact-link">@MedicalTeam2030Bot</a>
-            </div>
+            <span class="close-btn">&times;</span>
+            <h3>تواصل معنا</h3>
+            <p>في حال حدوث أي مشكلة بالموقع أو يوجد أسئلة و شرائح مغلوطة يرجى التواصل على بوت الفريق العلمي 2026 للسنة الثانية عبر الرابط الآتي:</p>
+            <a href="https://t.me/MedicalTeam2030Bot" target="_blank" class="btn btn-primary"><i class="fab fa-telegram"></i> @MedicalTeam2030Bot</a>
         </div>
     </div>
 
-    <!-- نافذة تأكيد تسجيل الخروج -->
+    <!-- Logout Confirmation Modal -->
     <div id="logoutModal" class="modal">
         <div class="modal-content">
-            <div class="modal-header">
-                <h3>تأكيد تسجيل الخروج</h3>
-            </div>
-            <div class="modal-body">
-                <p>هل أنت متأكد من تسجيل الخروج؟ ستفقد كافة بياناتك ضمن الموقع إذا خرجت</p>
-                <div class="modal-actions">
-                    <button id="cancelLogoutBtn" class="btn-secondary">إلغاء</button>
-                    <button id="confirmLogoutBtn" class="btn-primary">تسجيل الخروج على أي حال</button>
-                </div>
+            <h3>تأكيد تسجيل الخروج</h3>
+            <p>هل أنت متأكد من تسجيل الخروج؟ ستفقد كافة بياناتك ضمن الموقع إذا خرجت.</p>
+            <div class="modal-actions">
+                <button id="confirmLogoutBtn" class="btn btn-danger">تسجيل الخروج على أي حال</button>
+                <button class="btn btn-secondary cancel-logout">إلغاء</button>
             </div>
         </div>
     </div>
 
-    <!-- إشعارات -->
-    <div id="notification" class="notification hidden">
-        <i class="fas fa-check-circle"></i>
-        <span id="notificationText"></span>
-    </div>
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
 
+    <!-- Scripts -->
     <script src="students.js"></script>
     <script src="images.js"></script>
     <script src="script.js"></script>
+
 </body>
 </html>
